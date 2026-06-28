@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pristine Headlight Heroes | Bay Area Mobile Service</title>
+    <style>
+        /* --- CSS Reset & Core Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-red: #E8001E;
+            --dark-bg: #111111;
+            --card-bg: #1A1A1A;
+            --light-text: #FFFFFF;
+            --gray-text: #CCCCCC;
+            --accent-gold: #FFB400;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 17, 17, 0.95);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo-area .brand-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--light-text);
+        }
+
+        .logo-area .brand-name span {
+            color: var(--primary-red);
+        }
+
+        .logo-area .tagline {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul a {
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            color: var(--primary-red);
+        }
+
+        .btn-cta {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background-color: #b80018;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 180px 5% 100px;
+            text-align: center;
+            background: linear-gradient(rgba(17,17,17,0.85), rgba(17,17,17,1)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1920') center/cover;
+        }
+
+        .hero h2 {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: var(--light-text);
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-red);
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto 35px;
+            color: var(--gray-text);
+            font-size: 1.3rem; /* Enhanced size for premium feel */
+            font-weight: 600;   /* Bolder typography */
+            line-height: 1.6;
+        }
+
+        .hero p span {
+            color: var(--accent-gold); /* Highlighted warranty for strong trust messaging */
+            font-weight: 800;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--light-text);
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-text);
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid #333;
+        }
+
+        /* --- Interactive Slider Section --- */
+        .slider-section {
+            padding: 80px 5%;
+            background-color: #151515;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            height: 500px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            border: 2px solid #222;
+        }
+
+        .image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .img-before {
+            background-image: url('images/hero-slider.png'); 
+        }
+
+        .img-after {
+            background-image: url('images/hero-slider.png');
+            width: 50%;
+        }
+
+        .slider-label {
+            position: absolute;
+            bottom: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .label-before { left: 20px; border-left: 3px solid var(--accent-gold); }
+        .label-after { right: 20px; border-right: 3px solid #00E83F; }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-red);
+            left: 50%;
+            cursor: ew-resize;
+            z-index: 10;
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 45px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(232, 0, 30, 0.5);
+            pointer-events: none;
+        }
+
+        /* --- Static Before/After Gallery Section --- */
+        .gallery-grid-section {
+            padding: 80px 5%;
+            background-color: var(--dark-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-red);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery-info p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        /* --- Why Choose Us Section --- */
+        .why-us {
+            padding: 80px 5%;
+            background-color: var(--card-bg);
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-container .feature-box {
+            background: var(--dark-bg);
+            padding: 35px 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            border-color: var(--primary-red);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .feature-box p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        /* --- Process Section --- */
+        .process-section {
+            padding: 80px 5%;
+            background-color: var(--dark-bg);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            position: relative;
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-red);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .step-card h3 {
+            margin: 15px 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .step-card p {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonials {
+            padding: 80px 5%;
+            background-color: #151515;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .review-card p {
+            color: var(--gray-text);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .client-info {
+            font-weight: bold;
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        .client-info span {
+            color: var(--primary-red);
+            font-weight: normal;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        /* --- Service Area Coverage --- */
+        .coverage-section {
+            padding: 80px 5%;
+            background-color: var(--dark-bg);
+            text-align: center;
+        }
+
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .region-col h4 {
+            color: var(--primary-red);
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .region-col ul {
+            list-style: none;
+        }
+
+        .region-col ul li {
+            color: var(--gray-text);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .region-col ul li::before {
+            content: "📍";
+            font-size: 0.8rem;
+        }
+
+        /* --- Quote Form Section --- */
+        .quote-section {
+            padding: 100px 5%;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: center;
+        }
+
+        .quote-card {
+            background-color: var(--dark-bg);
+            padding: 45px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 650px;
+            border: 1px solid #222;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #181818;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background: #202020;
+        }
+
+        .upload-zone {
+            border: 2px dashed #444;
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            background: #151515;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary-red);
+            background: #181818;
+        }
+
+        .upload-zone p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(232, 0, 30, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: #b80018;
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            background-color: #080808;
+            border-top: 1px solid #151515;
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* --- Responsive Breakpoint --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .gallery-container { height: 400px; }
+        }
+
+        @media (max-width: 768px) {
+            nav, header .btn-cta { display: none; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-btns { flex-direction: column; gap: 12px; }
+            .gallery-container { height: 320px; }
+            .section-title { font-size: 2rem; }
+            .quote-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="brand-name">Pristine <span>Heroes</span></div>
+            <span class="tagline">Bay Area Mobile Service</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#gallery">Interactive Match</a></li>
+                <li><a href="#portfolio">Our Work</a></li>
+                <li><a href="#why-us">Why Choose Us</a></li>
+                <li><a href="#process">Our Process</a></li>
+                <li><a href="#coverage">Service Areas</a></li>
+            </ul>
+        </nav>
+        <a href="#quote" class="btn-cta">Book Now</a>
+    </header>
+
+    <section class="hero">
+        <h2>See The Road Clearly Tonight</h2>
+        <h1>HEROES FOR YOUR <span>HEADLIGHTS</span></h1>
+        <p>Complete yellow haze removal backed by our rock-solid <span>2-Year UV Protection Warranty</span>.</p>
+        <div class="hero-btns">
+            <a href="#quote" class="btn-cta">Get a Free Instant Quote</a>
+            <a href="#gallery" class="btn-secondary">See Dramatic Results</a>
+        </div>
+        <div class="trust-badges">
+            <div class="badge-item">🛡️ 2-Year UV Warranty Included</div>
+            <div class="badge-item">🏠 100% Mobile (We Come To You)</div>
+            <div class="badge-item">⏱️ Precision 90-Min Process</div>
+        </div>
+    </section>
+
+    <section class="slider-section" id="gallery">
+        <h2 class="section-title">Interactive Transformation</h2>
+        <p class="section-subtitle">Slide left and right to witness the actual restoration clarity</p>
+        
+        <div class="gallery-container" id="sliderContext">
+            <div class="image-container img-before"></div>
+            <div class="image-container img-after" id="afterImage"></div>
+            
+            <span class="slider-label label-before">HAZY / OXIDIZED BEFORE</span>
+            <span class="slider-label label-after">PRISTINE HEROES AFTER</span>
+            
+            <div class="slider-handle" id="handle">
+                <div class="slider-button">&lt;&gt;</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-grid-section" id="portfolio">
+        <h2 class="section-title">Real Results Gallery</h2>
+        <p class="section-subtitle">Actual local headlight restorations completed by our technicians</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="images/gallery1.png" alt="Headlight Restoration Case 1" class="gallery-img">
+                <div class="gallery-info">
+                    <h3>Heavy Oxidation Clear-out</h3>
+                    <p>Restored maximum night-time driving safety.</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/gallery2.png" alt="Headlight Restoration Case 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3>Deep Yellow Haze Removal</h3>
+                    <p>Multi-stage wet sanding brought back pure factory crystal look.</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="images/gallery3.png" alt="Headlight Restoration Case 3" class="gallery-img">
+                <div class="gallery-info">
+                    <h3>Premium Lens Renewal</h3>
+                    <p>Protected with long-lasting premium UV block sealant coatings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us" id="why-us">
+        <h2 class="section-title">Why Choose The Heroes?</h2>
+        <p class="section-subtitle">The most trusted and dependable mobile restoration specialists in the region</p>
+        
+        <div class="features-container">
+            <div class="feature-box">
+                <div class="feature-icon">💎</div>
+                <h3>Crystal Clear Clarity</h3>
+                <p>We don't use quick-fix wiping hacks. We permanently remove damage down to pristine original polycarbonate lenses.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🛡️</div>
+                <h3>2-Year Real Guarantee</h3>
+                <p>Every vehicle is finished with a heavy-duty professional ceramic-level UV protective layer against future yellowing.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🚀</div>
+                <h3>Ultimate Convenience</h3>
+                <p>Skip the detailing shop lines. Our mobile units come direct to your home, workplace, or apartment complex.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section" id="process">
+        <h2 class="section-title">Our Professional 5-Step Process</h2>
+        <p class="section-subtitle">We follow strict professional detail restoration workflows to guarantee safety & results</p>
+        
+        <div class="process-steps">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Tape & Protect</h3>
+                <p>Thoroughly masking surrounding auto paint trims using automotive grade protective body tape.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Oxidation Removal</h3>
+                <p>Stripping away failing factory clear coats and heavy oxidation surface layer buildup safely.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Precision Sanding</h3>
+                <p>Graduated wet-sanding runs from 1000-grit down to an ultra-fine finish to smooth out all imperfections.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <h3>Clarity Polish</h3>
+                <p>High-speed jewelers compounding glaze execution to retrieve perfect, distortion-free depth optical properties.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">5</div>
+                <h3>UV Shield Armor</h3>
+                <p>Application of premium chemical cured coating preventing degradation and hazardous environmental hazing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">What Bay Area Owners Say</h2>
+        <p class="section-subtitle">Read real verified feedback from 5-star local customers</p>
+        
+        <div class="testimonial-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"My 2014 Civic headlight lenses looked absolutely dead and completely yellowed out. Pristine Heroes arrived right at my work lot and made them look entirely brand new in an hour. Absolute lifesavers!"</p>
+                <div class="client-info">Marcus T. <span>San Jose, CA</span></div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"The quote system was seamless and there were zero hidden upsell costs. The night visibility difference on my daily highway commute down I-880 is absolutely night and day. Recommended!"</p>
+                <div class="client-info">Sarah L. <span>Oakland, CA</span></div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Incredible attention to detail. Masked my premium paint job perfectly before starting any sanding procedures. The 2-year warranty gives total reassurance."</p>
+                <div class="client-info">David K. <span>San Mateo, CA</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="coverage-section" id="coverage">
+        <h2 class="section-title">Bay Area Mobile Coverage</h2>
+        <p class="section-subtitle">Our mobile restoration service units drive directly to your location</p>
+        
+        <div class="map-container">
+            <h3>📍 Zero Travel Fee Service Zones</h3>
+            <div class="region-grid">
+                <div class="region-col">
+                    <h4>South Bay</h4>
+                    <ul>
+                        <li>San Jose</li>
+                        <li>Santa Clara</li>
+                        <li>Sunnyvale</li>
+                        <li>Milpitas</li>
+                    </ul>
+                </div>
+                <div class="region-col">
+                    <h4>East Bay</h4>
+                    <ul>
+                        <li>Oakland</li>
+                        <li>Berkeley</li>
+                        <li>Fremont</li>
+                        <li>Hayward</li>
+                    </ul>
+                </div>
+                <div class="region-col">
+                    <h4>Peninsula / SF</h4>
+                    <ul>
+                        <li>San Francisco</li>
+                        <li>San Mateo</li>
+                        <li>Redwood City</li>
+                        <li>Daly City</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section" id="quote">
+        <div class="quote-card">
+            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 10px;">Get Your Free Quote</h2>
+            <p style="color: var(--gray-text); text-align: center; margin-bottom: 30px;">Fill out this quick form. Our local technician will contact you shortly with direct transparent pricing.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Heroic Choice! Your Quote Request Has Been Received. Check your phone for text confirmation shortly.');">
+                <div class="form-group">
+                    <label for="name">Your Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number (For Text Booking Confirmation)</label>
+                    <input type="tel" id="phone" placeholder="(510) 555-0199" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Your Bay Area City Location</label>
+                    <select id="location" required>
+                        <option value="" disabled selected>Select your city...</option>
+                        <option value="sanjose">San Jose / South Bay</option>
+                        <option value="oakland">Oakland / East Bay</option>
+                        <option value="sf">San Francisco / Peninsula</option>
+                        <option value="other">Other Bay Area Suburb</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vehicle">Vehicle Year, Make & Model</label>
+                    <input type="text" id="vehicle" placeholder="2018 Toyota Camry" required>
+                </div>
+                <div class="form-group">
+                    <label>Upload Headlight Photo (Optional - Helps Us Evaluate Severity)</label>
+                    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                        <p>📷 Drag & Drop or Click to Select File</p>
+                        <input type="file" id="fileInput" style="display:none" onchange="alert('Image attached successfully!')">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Restore My Headlights Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pristine Headlight Heroes. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; color: #555;">Providing fully licensed and insured top-tier mobile automotive detailing restoration safety services across the entire San Francisco Bay Area region.</p>
+    </footer>
+
+    <script>
+        const container = document.getElementById('sliderContext');
+        const afterImage = document.getElementById('afterImage');
+        const handle = document.getElementById('handle');
+
+        function moveSlider(x) {
+            let rect = container.getBoundingClientRect();
+            let position = ((x - rect.left) / rect.width) * 100;
+            
+            if (position < 0) position = 0;
+            if (position > 100) position = 100;
+
+            afterImage.style.width = position + '%';
+            handle.style.left = position + '%';
+        }
+
+        container.addEventListener('mousemove', (e) => {
+            moveSlider(e.clientX);
+        });
+
+        container.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) {
+                moveSlider(e.touches[0].clientX);
+            }
+        });
+    </script>
+</body>
+</html>
